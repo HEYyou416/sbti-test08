@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SBTI 灵魂幽默题库 | 不正经人格诊断书</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* 让选择体验更像严肃测试，但幽默不减 */
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9e7b3 0%, #f5bc70 100%);
+            font-family: 'Segoe UI', 'Comic Neue', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 主卡片 */
+        .quiz-container {
+            max-width: 900px;
+            width: 100%;
+            background: #fffef7;
+            border-radius: 68px 68px 72px 72px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2), 0 4px 12px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.2s ease;
+            border: 1px solid #ffd98c;
+        }
+
+        /* 幽默头部 */
+        .quiz-header {
+            background: #ffb347;
+            padding: 1.8rem 2rem;
+            text-align: center;
+            border-bottom: 5px dashed #ffe3a4;
+        }
+
+        .quiz-header h1 {
+            font-size: 2.6rem;
+            letter-spacing: -1px;
+            color: #2d1b00;
+            text-shadow: 3px 3px 0 #ffe0a3;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-header h1 span {
+            font-size: 2.8rem;
+        }
+
+        .sub {
+            font-size: 1rem;
+            background: #2d1b00;
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            color: #ffe0a3;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        /* 进度与分数条 */
+        .stats-panel {
+            background: #fff2df;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #ffe1b3;
+            font-weight: bold;
+        }
+
+        .progress-area {
+            background: #e9dbc9;
+            border-radius: 50px;
+            flex: 2;
+            min-width: 150px;
+            height: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #ff914d;
+            border-radius: 50px;
+            transition: width 0.3s ease;
+        }
+
+        .q-counter {
+            background: #f0cf9b;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+
+        /* 题目区域 */
+        .question-area {
+            padding: 2rem 2rem 1rem 2rem;
+        }
+
+        .question-text {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #3b2a1f;
+            line-height: 1.3;
+            margin-bottom: 2rem;
+            border-left: 10px solid #ffb347;
+            padding-left: 20px;
+        }
+
+        /* 选项卡片 */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 2rem;
+        }
+
+        .option {
+            background: #fef7e8;
+            border: 2px solid #ffe1b6;
+            border-radius: 60px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #462f16;
+        }
+
+        .option:hover {
+            background: #ffefd3;
+            transform: scale(0.99);
+            border-color: #ffa559;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .option.selected {
+            background: #ffe0b5;
+            border-color: #ff8c42;
+            box-shadow: 0 0 0 2px #ffb76e;
+        }
+
+        .prefix {
+            font-weight: 800;
+            background: #ffcf8e;
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            margin-right: 16px;
+            font-size: 1.2rem;
+            color: #492a0a;
+        }
+
+        .option-text {
+            flex: 1;
+        }
+
+        /* 按钮组 */
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 0 2rem 2rem 2rem;
+        }
+
+        button {
+            background: #ffb45e;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            font-family: inherit;
+            color: #2c1a05;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 3px 0 #b4621a;
+            flex: 1;
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #b4621a;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        .reset-btn {
+            background: #b9b093;
+            box-shadow: 0 3px 0 #6e5d46;
+            color: #2d2418;
+        }
+
+        .result-area {
+            background: #f3e7d3;
+            margin: 0 1.5rem 2rem 1.5rem;
+            border-radius: 48px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid #ffcd94;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-desc {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            color: #4e391b;
+        }
+
+        .restart-small {
+            background: #ff9f4a;
+            display: inline-block;
+            padding: 8px 20px;
+            margin-top: 6px;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 0 #b45a1a;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 1rem;
+            color: #a17747;
+            background: #fff6ea;
+        }
+
+        @media (max-width: 550px) {
+            .question-text {
+                font-size: 1.3rem;
+            }
+            .quiz-header h1 {
+                font-size: 1.9rem;
+            }
+            .option {
+                font-size: 0.9rem;
+                padding: 10px 14px;
+            }
+            .prefix {
+                width: 30px;
+                height: 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container" id="sbtiQuizApp">
+    <div class="quiz-header">
+        <h1>
+            <span>🧠</span> SBTI 爆笑鉴定局 <span>🤪</span>
+        </h1>
+        <div class="sub">「完全不严肃人格倾向测试 · 二十题笑里藏刀版」</div>
+    </div>
+    <div class="stats-panel">
+        <div class="progress-area">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="q-counter" id="qCounter">第1 / 20题</div>
+    </div>
+
+    <div id="questionSection" class="question-area">
+        <!-- 动态题目和选项 -->
+    </div>
+
+    <div class="action-buttons">
+        <button id="prevBtn" class="reset-btn" disabled>🐢 上一题</button>
+        <button id="nextBtn">下一题 🐇</button>
+    </div>
+
+    <div id="resultPanel" style="display: none;"></div>
+    <footer>⚠️ 本测试纯属娱乐，认真你就被幽默了 SBTI = Super Brain Twisted Indicator</footer>
+</div>
+
+<script>
+    // ----------------------------- 幽默题库 20道 SBTI 风格-----------------------------------
+    const questions = [
+        { text: "周末的早晨，闹钟响了你的第一反应是？", A: "优雅起床，拥抱阳光🌞", B: "按掉再睡5分钟，反复轮回", C: "把手机扔到床脚继续昏迷", D: "直接思考中午吃啥比较实际" },
+        { text: "如果变成一种食物，你觉得你是？", A: "榴莲——刺多但内柔", B: "干脆面——又脆又浪", C: "火锅丸子——啥都能混", D: "老干妈——万物皆可搭" },
+        { text: "同事在群里发了一则冷笑话，你会？", A: "狂刷哈哈哈哈哈哈", B: "回复‘已阅，加薪’，然后消失", C: "丢一个更冷的梗反击", D: "默默截图保存，当表情包素材" },
+        { text: "微信突然弹出‘对方正在输入...’但等了2分钟没消息，你脑补了啥？", A: "他在憋大招表白", B: "一定是在骂我但删了", C: "网卡了吧，可怜", D: "可能在给我p遗照" },
+        { text: "你觉得自己上一世是什么大人物？", A: "退隐江湖的美食家", B: "总被贬职的快乐太监", C: "镇守边疆的烤串将军", D: "熬夜写诗的扫地僧" },
+        { text: "面对‘减肥’二字，你的灵魂态度是？", A: "明天一定！", B: "边吃沙拉边偷啃炸鸡", C: "反弹比皮球还快", D: "我胖我骄傲，没吃你家大米" },
+        { text: "假如你的超能力是‘绝对冷静’，你会？", A: "考试之前保送清北", B: "跟人对骂一句都嫌累", C: "看恐怖片无动于衷导演气哭", D: "别人表白时面无表情：哦" },
+        { text: "如果老板让你加班还没加班费，你的内心弹幕是？", A: "微笑中透露着慈悲", B: "火速打开招聘软件", C: "跟同事吐槽三小时", D: "用公司空调电费补回来" },
+        { text: "在陌生聚会上，你的社交模式是？", A: "角落玩手机装蘑菇", B: "跟宠物/小孩聊到天亮", C: "成为全场酒司令/冷梗王", D: "提前离场，回家躺尸" },
+        { text: "你的口头禅更接近哪种气质？", A: "也行吧 / 笑死", B: "真的假的？", C: "离谱他妈给离谱开门", D: "无所谓，我会出手（并不）" },
+        { text: "收到一条垃圾短信‘恭喜你中奖了’，你会？", A: "直接反手举报", B: "无聊就陪聊逗骗子", C: "转发给朋友：你中了", D: "好奇点开链接然后后悔" },
+        { text: "上厕所忘带手机你的行为是？", A: "读洗发水配料表背下来", B: "冥想人生三分钟", C: "敲墙壁找邻居暗号", D: "火速解决，冲出尴尬区" },
+        { text: "如果必须选一个人互换灵魂一天，你选？", A: "公司楼下流浪猫", B: "顶流明星体验被狗仔追", C: "退休老干部遛鸟下棋", D: "人工智能Siri被调戏" },
+        { text: "看到‘SBTI’这串字母，你的第一印象是？", A: "傻白甜指数", B: "随便躺赢指数", C: "上班太急", D: "神经病特别调查局" },
+        { text: "朋友突然发来一张你的丑照，你第一反应？", A: "绝交三分钟", B: "放大看自己多离谱", C: "马上翻他的更丑照", D: "直接设为头像，反向自黑" },
+        { text: "什么情景会让你瞬间暴躁？", A: "外卖被偷了", B: "视频加载转圈圈", C: "WiFi 密码错误三次", D: "香菜/葱花加满，而我不吃" },
+        { text: "你觉得自己像哪种动物人格？", A: "树懒——能不动就不动", B: "哈士奇——优雅但神经", C: "浣熊——什么都想摸一下", D: "边牧——聪明但懒得理你" },
+        { text: "这世上最遥远的距离是？", A: "我和放假之间差一个周五", B: "脑子说会了，手不会", C: "从‘马上到’到实际出门一小时", D: "看到体重秤的那一秒" },
+        { text: "假如给你一个亿，但条件是永远不能吃零食，你？", A: "含泪买下零食公司然后违约", B: "不吃零食但狂炫正餐", C: "建个零食博物馆只许看不吃", D: "放弃一个亿，零食就是命" },
+        { text: "完成这份SBTI试卷后，你的心情是？", A: "幽默升华，灵魂净化", B: "有点期待奇葩结果", C: "感觉被偷窥人生", D: "再来二十题！不过瘾" }
+    ];
+
+    // 每个选项对应的分值（为了趣味结果: 四种搞笑人格类型）
+    // 定义四种人格结果: A型【躺平大师】 B型【戏精交际花】 C型【冷面笑匠】 D型【人间清醒吐槽机】
+    // 最后计算总分倾向（最高维度决定结果）
+    // 分值映射: 选A加1分到躺平, 选B加1到戏精, 选C加1到冷面, 选D加1到吐槽机
+    let userAnswers = new Array(20).fill(null);     // 存储选中的选项 'A','B','C','D'
+    let currentIndex = 0;   // 0-19
+
+    // DOM 元素
+    const questionSection = document.getElementById('questionSection');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressFill = document.getElementById('progressFill');
+    const qCounterSpan = document.getElementById('qCounter');
+    const resultPanelDiv = document.getElementById('resultPanel');
+
+    // 渲染当前题目
+    function renderCurrentQuestion() {
+        const q = questions[currentIndex];
+        const selected = userAnswers[currentIndex];
+        const optionsHtml = `
+            <div class="options-list">
+                <div class="option ${selected === 'A' ? 'selected' : ''}" data-opt="A">
+                    <div class="prefix">A</div>
+                    <div class="option-text">${q.A}</div>
+                </div>
+                <div class="option ${selected === 'B' ? 'selected' : ''}" data-opt="B">
+                    <div class="prefix">B</div>
+                    <div class="option-text">${q.B}</div>
+                </div>
+                <div class="option ${selected === 'C' ? 'selected' : ''}" data-opt="C">
+                    <div class="prefix">C</div>
+                    <div class="option-text">${q.C}</div>
+                </div>
+                <div class="option ${selected === 'D' ? 'selected' : ''}" data-opt="D">
+                    <div class="prefix">D</div>
+                    <div class="option-text">${q.D}</div>
+                </div>
+            </div>
+        `;
+        questionSection.innerHTML = `
+            <div class="question-text">${currentIndex+1}. ${q.text}</div>
+            ${optionsHtml}
+        `;
+
+        // 绑定选项点击事件
+        const optDivs = document.querySelectorAll('.option');
+        optDivs.forEach(opt => {
+            opt.addEventListener('click', (e) => {
+                const selectedVal = opt.getAttribute('data-opt');
+                // 更新答案数组
+                userAnswers[currentIndex] = selectedVal;
+                // 重新渲染当前题目以更新高亮
+                renderCurrentQuestion();
+                // 启用下一题按钮如果有必要（当答案不为空可高亮，且允许跳转）
+                updateButtonsState();
+            });
+        });
+        updateButtonsState();
+        updateProgressAndCounter();
+    }
+
+    // 更新上一题/下一题按钮状态, 并且如果全部答完就显示结果
+    function updateButtonsState() {
+        // 上一题按钮 只要不是第一题就可点
+        if (currentIndex === 0) {
+            prevBtn.disabled = true;
+        } else {
+            prevBtn.disabled = false;
+        }
+
+        // 下一题逻辑: 如果当前已经答完最后一题, 并且有答案，显示结果；否则 下一题去下一个未完成区域
+        // 但是按钮文字根据是否最后一题变化
+        if (currentIndex === 19) {
+            // 最后一题情况：按钮变成 “查看结果”
+            nextBtn.innerText = '🎉 揭晓人格 🎉';
+            // 需要判断当前这一题是否有答案才能揭晓
+            if (userAnswers[currentIndex] !== null) {
+                nextBtn.disabled = false;
+            } else {
+                nextBtn.disabled = true;
+            }
+        } else {
+            nextBtn.innerText = '下一题 🐇';
+            // 只有当前题目有答案才能点下一题, 否则禁用一下
+            if (userAnswers[currentIndex] !== null) {
+                nextBtn.disabled = false;
+            } else {
+                nextBtn.disabled = true;
+            }
+        }
+    }
+
+    function updateProgressAndCounter() {
+        const answeredCount = userAnswers.filter(a => a !== null).length;
+        const percent = (answeredCount / 20) * 100;
+        progressFill.style.width = `${percent}%`;
+        qCounterSpan.innerText = `第${currentIndex+1} / 20题  (已完成${answeredCount}题)`;
+    }
+
+    // 跳转到上一题
+    function goPrev() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+        }
+    }
+
+    // 下一题或完成结果
+    function goNextOrResult() {
+        if (currentIndex === 19) {
+            // 最终结果 : 确保当前最后一题有答案，然后计算结果
+            if (userAnswers[19] !== null) {
+                showResult();
+            } else {
+                alert("🤣 最后一道题还没选呢！笑完再揭晓答案~");
+            }
+        } else {
+            // 常规下一题
+            if (userAnswers[currentIndex] !== null) {
+                currentIndex++;
+                renderCurrentQuestion();
+            } else {
+                alert("🤪 请先选择一个选项，幽默人生也要有选择！");
+            }
+        }
+    }
+
+    // 计算结果并展示趣味分析
+    function showResult() {
+        // 统计四种类型分数
+        let scoreA = 0, scoreB = 0, scoreC = 0, scoreD = 0;
+        for (let ans of userAnswers) {
+            if (ans === 'A') scoreA++;
+            else if (ans === 'B') scoreB++;
+            else if (ans === 'C') scoreC++;
+            else if (ans === 'D') scoreD++;
+        }
+        const typeScores = [
+            { type: "🍃 躺平学大师 · 佛系摆烂仙", desc: "你的人生信条：能躺着绝不坐着，能摸鱼绝不内卷。外卖放门口，微信意念回复，甚至连搞笑测试都懒得选完……但事实证明你完成了！其实你拥有最强精神内核——不动如山，幽默化一切烦恼。建议加入‘世界瘫软协会’。", emoji: "🛌", color: "#c0e0c4" },
+            { type: "🎭 戏精交际花 · 社交恐怖分子", desc: "你是朋友中的气氛组组长，有你在的地方永远不会冷场。你的幽默带有戏剧张力，随时能表演一段小品，就连发个朋友圈都像情景剧预告。SBTI鉴定：人群中央耀眼花蝴蝶，偶尔也需独处充电，否则朋友笑出腹肌要你负责。", emoji: "💃", color: "#f9cf86" },
+            { type: "🧊 冷面笑匠 · 冰块段子手", desc: "你平时看起来冷静甚至面瘫，可一开口就是神补刀，用最平静的语气说出最炸裂的评论。你不爱张扬，但善于用逻辑制造反差幽默。江湖人称‘空调级搞笑选手’——不经意间冷到全场发抖。", emoji: "❄️", color: "#b8dcff" },
+            { type: "🤖 人间清醒吐槽机 · 弹幕成精", desc: "你长了一张仿佛在说‘又开始了是吗’的脸，内心OS比弹幕还密集。擅长一眼看穿荒谬，毒舌又有理有据。你的幽默建立在洞察真相的基础上，每次吐槽都让人会心一击。真实身份可能是退役脱口秀演员。", emoji: "🎙️", color: "#e2bbf0" }
+        ];
+
+        let maxScore = Math.max(scoreA, scoreB, scoreC, scoreD);
+        let resultIdx = 0;
+        if (maxScore === scoreA) resultIdx = 0;
+        else if (maxScore === scoreB) resultIdx = 1;
+        else if (maxScore === scoreC) resultIdx = 2;
+        else resultIdx = 3;
+        // 处理平局时按优先级 A>B>C>D 趣味平局额外小尾巴
+        let result = typeScores[resultIdx];
+        let tieMessage = "";
+        const tieCount = [scoreA, scoreB, scoreC, scoreD].filter(s => s === maxScore).length;
+        if (tieCount > 1) {
+            tieMessage = " 🌟【平局彩蛋】检测到你的人格具有多重笑点，主属性虽强，次人格随时越狱！";
+        }
+
+        // 生成幽默分数总结
+        const total = userAnswers.filter(v=>v!==null).length;
+        const resultHTML = `
+            <div class="result-area" style="background: ${result.color}20; border-color: ${result.color}">
+                <div class="result-title">${result.emoji} ${result.type} ${result.emoji}</div>
+                <div class="result-desc">${result.desc} ${tieMessage}</div>
+                <div style="font-size:0.9rem; margin-top: 8px; background:#ffffffaa; border-radius: 32px; padding: 8px;">
+                🧾 SBTI 荒唐维度报告：<br>
+                躺平指数 ${scoreA} · 戏精值 ${scoreB} · 冷面值 ${scoreC} · 吐槽力 ${scoreD}<br>
+                完成度 ${total}/20 道灵魂拷问，您的幽默基因饱满 🤣
+                </div>
+                <button id="restartQuizBtn" class="restart-small">🔁 重测一次 再笑一遍</button>
+            </div>
+        `;
+        // 隐藏题目区域和按钮区域 显示结果
+        document.querySelector('.question-area').style.display = 'none';
+        document.querySelector('.action-buttons').style.display = 'none';
+        resultPanelDiv.style.display = 'block';
+        resultPanelDiv.innerHTML = resultHTML;
+        // 绑定重新开始按钮
+        const restartBtn = document.getElementById('restartQuizBtn');
+        if (restartBtn) {
+            restartBtn.addEventListener('click', () => {
+                resetQuiz();
+            });
+        }
+    }
+
+    function resetQuiz() {
+        // 重置全部数据
+        userAnswers = new Array(20).fill(null);
+        currentIndex = 0;
+        resultPanelDiv.style.display = 'none';
+        resultPanelDiv.innerHTML = '';
+        document.querySelector('.question-area').style.display = 'block';
+        document.querySelector('.action-buttons').style.display = 'flex';
+        renderCurrentQuestion();
+        updateProgressAndCounter();
+        // 启用下一题按钮文本重置为常规
+        nextBtn.innerText = '下一题 🐇';
+        nextBtn.disabled = true; // 起始第一题无答案暂时不能next
+        prevBtn.disabled = true;
+        // 额外清除隐藏问题样式（已经重新显示）
+        updateButtonsState();
+    }
+
+    // 监听按钮
+    prevBtn.addEventListener('click', goPrev);
+    nextBtn.addEventListener('click', goNextOrResult);
+
+    // 初始化
+    renderCurrentQuestion();
+    // 小幽默: console 彩蛋
+    console.log("%c SBTI 搞笑人格测试启动！认真你就输了 😜", "color: #ff914d; font-size:16px;");
+</script>
+</body>
+</html>
